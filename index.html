@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joel Luhanga Farms | Mzuzu, Malawi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .agri-green { color: #2D5A27; }
+        .bg-agri-green { background-color: #2D5A27; }
+        .bg-honey { background-color: #FFB400; }
+        .bg-earth { background-color: #4B3621; }
+        .hero-gradient { background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80'); background-size: cover; background-position: center; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white shadow-md">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold agri-green flex items-center">
+                <i class="fas fa-leaf mr-2"></i> JOEL LUHANGA FARMS
+            </div>
+            <div class="hidden md:flex space-x-8 font-semibold">
+                <a href="#home" class="hover:text-green-700">Home</a>
+                <a href="#about" class="hover:text-green-700">About</a>
+                <a href="#store" class="hover:text-green-700">Store</a>
+                <a href="#contact" class="hover:text-green-700">Contact</a>
+            </div>
+            <button onclick="toggleCart()" class="relative bg-agri-green text-white px-4 py-2 rounded-full">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-count" class="absolute -top-2 -right-2 bg-honey text-black text-xs font-bold px-2 py-1 rounded-full">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient h-screen flex items-center justify-center text-center text-white px-4">
+        <div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-4">Joel Luhanga Farms</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">Quality Agricultural Products from the Heart of Mzuzu, Malawi. Specializing in Cattle, Soya, and Pure Honey.</p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#store" class="bg-honey hover:bg-yellow-500 text-black font-bold py-4 px-10 rounded-lg transition">SHOP PRODUCTS</a>
+                <a href="#contact" class="bg-white hover:bg-gray-200 text-agri-green font-bold py-4 px-10 rounded-lg transition">CONTACT FARM</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold agri-green mb-6">Rooted in Excellence</h2>
+                    <p class="text-lg text-gray-600 mb-6">Located in the fertile lands of Mzuzu, Joel Luhanga Farms is dedicated to sustainable and high-yield agriculture. We provide the nation with premium cattle, high-protein soya beans, and 100% natural forest honey.</p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="border-l-4 border-green-600 pl-4">
+                            <h4 class="font-bold text-xl">Mission</h4>
+                            <p class="text-sm">Providing top-tier nutrition and agricultural value to Malawi.</p>
+                        </div>
+                        <div class="border-l-4 border-yellow-500 pl-4">
+                            <h4 class="font-bold text-xl">Vision</h4>
+                            <p class="text-sm">To be the leading modern agricultural hub in Northern Malawi.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1547496502-affa22d38842?auto=format&fit=crop&w=400&q=80" class="rounded-lg shadow-lg" alt="Cows">
+                    <img src="https://images.unsplash.com/photo-1594757657159-0f626601f074?auto=format&fit=crop&w=400&q=80" class="rounded-lg shadow-lg mt-8" alt="Honey">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Online Store -->
+    <section id="store" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center agri-green mb-12">Our Farm Products</h2>
+            
+            <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-8">
+                <!-- Product 1: Honey -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+                    <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=500&q=80" class="w-full h-48 object-cover" alt="Honey">
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-yellow-600 uppercase">Bee Keeping</span>
+                        <h3 class="text-xl font-bold mt-2">Pure Natural Honey</h3>
+                        <p class="text-gray-600 text-sm mt-2">100% organic, unprocessed honey from Mzuzu forests.</p>
+                        <div class="flex justify-between items-center mt-6">
+                            <span class="text-xl font-bold agri-green">MK 4,500</span>
+                            <button onclick="addToCart('Natural Honey', 4500)" class="bg-agri-green text-white px-4 py-2 rounded hover:bg-green-800 transition">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2: Soya -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+                    <img src="https://images.unsplash.com/photo-1582234372722-50d7ccc30ebd?auto=format&fit=crop&w=500&q=80" class="w-full h-48 object-cover" alt="Soya">
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-green-600 uppercase">Grains</span>
+                        <h3 class="text-xl font-bold mt-2">Soya Beans (50kg Bag)</h3>
+                        <p class="text-gray-600 text-sm mt-2">High-quality, non-GMO soya beans for oil or feed.</p>
+                        <div class="flex justify-between items-center mt-6">
+                            <span class="text-xl font-bold agri-green">MK 45,000</span>
+                            <button onclick="addToCart('Soya Beans (50kg)', 45000)" class="bg-agri-green text-white px-4 py-2 rounded hover:bg-green-800 transition">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3: Milk -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+                    <img src="https://images.unsplash.com/photo-1550583724-12770d88a042?auto=format&fit=crop&w=500&q=80" class="w-full h-48 object-cover" alt="Milk">
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-blue-600 uppercase">Dairy</span>
+                        <h3 class="text-xl font-bold mt-2">Fresh Farm Milk</h3>
+                        <p class="text-gray-600 text-sm mt-2">Fresh daily milk from our healthy Holstein cattle.</p>
+                        <div class="flex justify-between items-center mt-6">
+                            <span class="text-xl font-bold agri-green">MK 1,200 /L</span>
+                            <button onclick="addToCart('Fresh Milk (1L)', 1200)" class="bg-agri-green text-white px-4 py-2 rounded hover:bg-green-800 transition">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4: Cattle -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+                    <img src="https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=500&q=80" class="w-full h-48 object-cover" alt="Cattle">
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-red-600 uppercase">Livestock</span>
+                        <h3 class="text-xl font-bold mt-2">Brahman Bull</h3>
+                        <p class="text-gray-600 text-sm mt-2">Disease-resistant, high-breed livestock for your farm.</p>
+                        <div class="flex justify-between items-center mt-6">
+                            <span class="text-sm font-bold agri-green">Request Price</span>
+                            <a href="https://wa.me/265000000000" class="bg-earth text-white px-4 py-2 rounded text-sm text-center">Inquire</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Partnership -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12">
+            <div>
+                <h2 class="text-4xl font-bold agri-green mb-6">Get In Touch</h2>
+                <p class="mb-8">Visit us in Mzuzu or contact us for bulk orders and partnerships.</p>
+                <div class="space-y-4">
+                    <div class="flex items-center">
+                        <i class="fas fa-map-marker-alt agri-green w-8"></i>
+                        <span>Mzuzu, Northern Region, Malawi</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fab fa-whatsapp agri-green w-8"></i>
+                        <span>+265 (0) 999 652 725</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-envelope agri-green w-8"></i>
+                        <span>info@joelluhangafarms.mw</span>
+                    </div>
+                </div>
+            </div>
+            <form class="bg-gray-50 p-8 rounded-xl shadow-inner border border-gray-200">
+                <input type="text" placeholder="Your Name" class="w-full mb-4 p-3 border rounded">
+                <input type="email" placeholder="Your Email" class="w-full mb-4 p-3 border rounded">
+                <textarea placeholder="How can we help you?" class="w-full mb-4 p-3 border rounded h-32"></textarea>
+                <button class="w-full bg-agri-green text-white font-bold py-3 rounded hover:bg-green-900 transition">SEND MESSAGE</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-[60] flex justify-end">
+        <div class="bg-white w-full max-w-md h-full p-6 shadow-2xl flex flex-col">
+            <div class="flex justify-between items-center border-b pb-4">
+                <h2 class="text-2xl font-bold">Your Cart</h2>
+                <button onclick="toggleCart()" class="text-2xl">&times;</button>
+            </div>
+            <div id="cart-items" class="flex-grow overflow-y-auto py-4">
+                <!-- Cart items will appear here -->
+            </div>
+            <div class="border-t pt-4">
+                <div class="flex justify-between text-xl font-bold mb-4">
+                    <span>Total:</span>
+                    <span id="cart-total">MK 0</span>
+                </div>
+                
+                <h3 class="font-bold mb-2">Select Payment Method:</h3>
+                <div class="grid grid-cols-2 gap-2 mb-6">
+                    <button class="border p-2 rounded flex items-center justify-center gap-2 hover:bg-red-50">
+                        <span class="w-3 h-3 bg-red-600 rounded-full"></span> Airtel Money
+                    </button>
+                    <button class="border p-2 rounded flex items-center justify-center gap-2 hover:bg-yellow-50">
+                        <span class="w-3 h-3 bg-yellow-400 rounded-full"></span> TNM Mpamba
+                    </button>
+                </div>
+
+                <button onclick="checkout()" class="w-full bg-agri-green text-white font-bold py-4 rounded-lg">PROCEED TO SECURE CHECKOUT</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/265000000000" class="fixed bottom-6 right-6 bg-green-500 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition z-50">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <footer class="bg-earth text-white py-10 text-center">
+        <p>&copy; 2024 Joel Luhanga Farms. Mzuzu, Malawi. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        let cart = [];
+        let total = 0;
+
+        function addToCart(name, price) {
+            cart.push({name, price});
+            updateCart();
+            // Show feedback
+            alert(name + " added to cart!");
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+            
+            cartCount.innerText = cart.length;
+            cartItems.innerHTML = '';
+            total = 0;
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                cartItems.innerHTML += `
+                    <div class="flex justify-between items-center mb-4 bg-gray-50 p-3 rounded">
+                        <div>
+                            <p class="font-bold">${item.name}</p>
+                            <p class="text-sm text-gray-500">MK ${item.price.toLocaleString()}</p>
+                        </div>
+                        <button onclick="removeFromCart(${index})" class="text-red-500 font-bold">Remove</button>
+                    </div>
+                `;
+            });
+
+            cartTotal.innerText = 'MK ' + total.toLocaleString();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        function checkout() {
+            if(cart.length === 0) return alert("Your cart is empty!");
+            
+            // For a real Malawian business, we redirect to a WhatsApp order string 
+            // or a payment gateway like PayChangu or DPO.
+            let message = "Hello Joel Luhanga Farms! I would like to order:\n";
+            cart.forEach(item => message += `- ${item.name} (MK ${item.price})\n`);
+            message += `\nTotal: MK ${total.toLocaleString()}\nPayment Method: Mobile Money`;
+            
+            const encodedMessage = encodeURIComponent(message);
+            window.location.href = `https://wa.me/265000000000?text=${encodedMessage}`;
+        }
+    </script>
+</body>
+</html>
